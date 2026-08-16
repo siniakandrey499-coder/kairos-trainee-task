@@ -172,3 +172,9 @@ npm run build
 - Поля «Enter Email» / «Sign in with email» / «Create account»
   отрисованы по макету, но намеренно неактивны: по ТЗ авторизация
   должна быть только через Google OAuth2.
+
+
+## Live Demo
+
+- **Frontend:** https://kairos-trainee-task.netlify.app
+- **Backend Swagger Docs:** https://kairos-trainee-task-1.onrender.com/docs
