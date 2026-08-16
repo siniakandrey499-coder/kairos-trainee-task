@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trainee Task — Fullstack</title>
+    <meta name="description" content="Тестовое задание Fullstack: адаптивная страница с Hero-видео, Google OAuth2 и live-курсами криптовалют" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="/" class="logo" aria-label="На главную">
+          <span class="logo__text">LOGO</span>
+        </a>
+
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="nav">
+          <ul class="nav__list">
+            <li><a href="#hero" class="nav__link">Главная</a></li>
+            <li><a href="#crypto" class="nav__link">Курсы</a></li>
+            <li><a href="#about" class="nav__link">О нас</a></li>
+            <li><a href="#contacts" class="nav__link">Контакты</a></li>
+          </ul>
+
+          <div class="auth" id="authBlock">
+            <!-- Заполняется динамически из auth.ts в зависимости от состояния авторизации -->
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+      <video
+        class="hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/hero-poster.jpg"
+      >
+        <source src="/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__overlay"></div>
+
+      <div class="container hero__content">
+        <h1 class="hero__title">Заголовок секции Hero</h1>
+        <p class="hero__subtitle">
+          Краткое описание продукта или сервиса, которое подкрепляет заголовок.
+        </p>
+        <div class="hero__actions">
+          <a href="#crypto" class="btn btn--primary">Смотреть курсы</a>
+          <div id="heroAuth" class="hero__auth"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CRYPTO ===================== -->
+    <section class="crypto" id="crypto">
+      <div class="container">
+        <h2 class="section__title">Курсы криптовалют</h2>
+        <p class="section__subtitle">Обновляются в реальном времени через WebSocket</p>
+
+        <div class="crypto__status" id="cryptoStatus" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Подключение…</span>
+        </div>
+
+        <div class="crypto__table" id="cryptoTable" role="table" aria-label="Курсы криптовалют">
+          <div class="crypto__row crypto__row--head" role="row">
+            <span role="columnheader">Пара</span>
+            <span role="columnheader">Цена, $</span>
+            <span role="columnheader">Изм. 24ч</span>
+          </div>
+          <!-- Строки добавляются динамически из crypto.ts -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT / FOOTER (заглушки под остальные секции макета) ===================== -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="section__title">О нас</h2>
+        <p class="section__subtitle">Раздел будет уточнён после сверки с макетом Figma.</p>
+      </div>
+    </section>
+
+    <footer class="footer" id="contacts">
+      <div class="container footer__inner">
+        <span>© 2026 Trainee Task</span>
+        <a href="mailto:info@example.com">info@example.com</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
