@@ -3,100 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trainee Task — Fullstack</title>
-    <meta name="description" content="Тестовое задание Fullstack: адаптивная страница с Hero-видео, Google OAuth2 и live-курсами криптовалют" />
+    <title>KAIROS — From the Field of All Possibility</title>
+    <meta
+      name="description"
+      content="Kairos — адаптивная страница с Hero-видео, Google OAuth2 и live-курсами криптовалют в реальном времени"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Comfortaa:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <!-- ===================== HEADER ===================== -->
     <header class="header" id="header">
       <div class="container header__inner">
-        <a href="/" class="logo" aria-label="На главную">
-          <span class="logo__text">LOGO</span>
-        </a>
+        <a href="#hero" class="logo" aria-label="Kairos — на главную">KAIROS</a>
 
-        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li><a href="#hero" class="nav__link">Home</a></li>
+            <li><a href="#about" class="nav__link">About Us</a></li>
+            <li><a href="#crypto" class="nav__link">Projects</a></li>
+            <li><a href="#contacts" class="nav__link">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
           <span></span><span></span><span></span>
         </button>
-
-        <nav class="nav" id="nav">
-          <ul class="nav__list">
-            <li><a href="#hero" class="nav__link">Главная</a></li>
-            <li><a href="#crypto" class="nav__link">Курсы</a></li>
-            <li><a href="#about" class="nav__link">О нас</a></li>
-            <li><a href="#contacts" class="nav__link">Контакты</a></li>
-          </ul>
-
-          <div class="auth" id="authBlock">
-            <!-- Заполняется динамически из auth.ts в зависимости от состояния авторизации -->
-          </div>
-        </nav>
       </div>
     </header>
 
+    <!-- ===================== MOBILE MENU OVERLAY ===================== -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container mobile-menu__top">
+        <a href="#hero" class="logo">KAIROS</a>
+        <button class="burger burger--close" id="mobileMenuClose" aria-label="Закрыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+      <ul class="mobile-menu__list">
+        <li><a href="#hero" class="mobile-menu__link">Home</a></li>
+        <li><a href="#about" class="mobile-menu__link">About Us</a></li>
+        <li><a href="#crypto" class="mobile-menu__link">Projects</a></li>
+        <li><a href="#contacts" class="mobile-menu__link">Contact Us</a></li>
+      </ul>
+    </div>
+
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="hero">
-      <video
-        class="hero__video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="/hero-poster.jpg"
-      >
+      <video class="hero__video" autoplay muted loop playsinline preload="auto">
         <source src="/hero.mp4" type="video/mp4" />
       </video>
       <div class="hero__overlay"></div>
 
-      <div class="container hero__content">
-        <h1 class="hero__title">Заголовок секции Hero</h1>
-        <p class="hero__subtitle">
-          Краткое описание продукта или сервиса, которое подкрепляет заголовок.
-        </p>
-        <div class="hero__actions">
-          <a href="#crypto" class="btn btn--primary">Смотреть курсы</a>
-          <div id="heroAuth" class="hero__auth"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title">From the field<br />of all<br />possibility</h1>
+          <p class="hero__subtitle">
+            This is an emergent space where ideas are not created, but carefully discovered.
+            We navigate the vast potential to bring forth only the most resonant patterns and
+            coherent forms. Here, the future is curated from the infinite.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--learn-more" id="learnMoreBtn">
+              <span>Learn More</span>
+              <i class="btn__icon-slice" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </i>
+            </button>
+            <button type="button" class="btn btn--play-video" id="playVideoBtn">
+              <span>Play Video</span>
+              <i class="btn__icon-slice btn__icon-slice--outline" aria-hidden="true">
+                <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M0 0L12 7L0 14V0Z"/></svg>
+              </i>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-card" id="authCard">
+          <!-- Заполняется динамически из auth.ts -->
         </div>
       </div>
     </section>
 
-    <!-- ===================== CRYPTO ===================== -->
+    <!-- Якорь "About Us" из шапки — в макете отдельной секции нет, оставлен для навигации -->
+    <span id="about" aria-hidden="true"></span>
+
+    <!-- ===================== CRYPTO / ONLINE BANKING SELECTOR ===================== -->
     <section class="crypto" id="crypto">
       <div class="container">
-        <h2 class="section__title">Курсы криптовалют</h2>
-        <p class="section__subtitle">Обновляются в реальном времени через WebSocket</p>
-
-        <div class="crypto__status" id="cryptoStatus" aria-live="polite">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">Подключение…</span>
-        </div>
-
-        <div class="crypto__table" id="cryptoTable" role="table" aria-label="Курсы криптовалют">
-          <div class="crypto__row crypto__row--head" role="row">
-            <span role="columnheader">Пара</span>
-            <span role="columnheader">Цена, $</span>
-            <span role="columnheader">Изм. 24ч</span>
+        <div class="crypto-widget" id="cryptoWidget">
+          <div class="crypto-widget__lists">
+            <ul class="crypto-list crypto-list--left" id="cryptoListLeft"></ul>
+            <ul class="crypto-list crypto-list--right" id="cryptoListRight"></ul>
           </div>
-          <!-- Строки добавляются динамически из crypto.ts -->
-        </div>
-      </div>
-    </section>
 
-    <!-- ===================== ABOUT / FOOTER (заглушки под остальные секции макета) ===================== -->
-    <section class="about" id="about">
-      <div class="container">
-        <h2 class="section__title">О нас</h2>
-        <p class="section__subtitle">Раздел будет уточнён после сверки с макетом Figma.</p>
+          <div class="crypto-widget__circle">
+            <svg class="circle-rings" viewBox="0 0 560 560" aria-hidden="true">
+              <circle cx="280" cy="280" r="276" class="ring ring--dashed" />
+              <circle cx="280" cy="280" r="240" class="ring ring--dashed" />
+              <circle cx="280" cy="280" r="200" class="ring ring--solid" />
+            </svg>
+            <div class="circle-content">
+              <h2 class="circle-content__title">Online Banking</h2>
+              <button type="button" class="btn btn--add-crypto" id="addCryptoBtn">
+                <span>Add a Cryptocurrency</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+
+              <div class="crypto-status" id="cryptoStatus" aria-live="polite">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Подключение…</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer class="footer" id="contacts">
       <div class="container footer__inner">
-        <span>© 2026 Trainee Task</span>
-        <a href="mailto:info@example.com">info@example.com</a>
+        <span class="logo logo--footer">KAIROS</span>
+        <span>© 2026 Kairos. Trainee Task.</span>
+        <a href="mailto:info@kairos.example">info@kairos.example</a>
       </div>
     </footer>
+
+    <!-- ===================== LEARN MORE MODAL ===================== -->
+    <div class="modal" id="learnMoreModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__dialog modal__dialog--text" role="dialog" aria-modal="true" aria-labelledby="learnMoreTitle">
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <h3 id="learnMoreTitle" class="modal__title">The digital bridge between reality and tomorrow</h3>
+        <div class="modal__body">
+          <p>
+            When you turn on your smart alarm clock in the morning, it already knows how much
+            you slept last night. Your voice assistant reminds you of your schedule before you've
+            even asked, and by the time you reach the mirror, a quiet suggestion is already waiting
+            for you.
+          </p>
+          <p>
+            In the evening, the space around you responds before you do: light adjusts to your
+            movement, the room learns your rhythm, and the noise of the day fades into something
+            calmer. Nothing is forced — it simply meets you where you already are.
+          </p>
+          <p>
+            This is the field Kairos was built from: not a promise of the future, but a careful,
+            resonant discovery of what's possible right now.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PLAY VIDEO MODAL ===================== -->
+    <div class="modal modal--video" id="videoModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__dialog modal__dialog--video" role="dialog" aria-modal="true" aria-label="Видео о Kairos">
+        <button type="button" class="modal__close modal__close--video" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <video class="modal__video" id="modalVideo" controls playsinline>
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <!-- ===================== ADD CRYPTOCURRENCY MODAL ===================== -->
+    <div class="modal" id="addCryptoModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__dialog modal__dialog--text" role="dialog" aria-modal="true" aria-labelledby="addCryptoTitle">
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <h3 id="addCryptoTitle" class="modal__title">Add a Cryptocurrency</h3>
+        <p style="font-size:14px;color:#6a6478;margin-bottom:20px;">
+          Выберите, какие монеты показывать в виджете Online Banking.
+        </p>
+        <div class="add-crypto-list" id="addCryptoList"></div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

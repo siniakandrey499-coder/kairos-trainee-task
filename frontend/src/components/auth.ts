@@ -6,56 +6,92 @@ interface GoogleUser {
   picture: string;
 }
 
-const STORAGE_KEY = 'google_user';
+const STORAGE_KEY = 'kairos_google_user';
 
-function renderGuestState(container: HTMLElement): void {
-  container.innerHTML = '';
-  const btn = document.createElement('a');
-  btn.className = 'btn btn--google';
-  btn.href = `${BACKEND_URL}/auth/google/login`;
-  btn.textContent = 'Войти через Google';
-  container.appendChild(btn);
+function guestCardMarkup(): string {
+  return `
+    <div class="auth-card__header">
+      <h2 class="auth-card__title">Online Banking</h2>
+    </div>
+    <div class="auth-card__tabs">
+      <button type="button" class="auth-card__tab is-active" data-tab="signin">Sign In</button>
+      <button type="button" class="auth-card__tab" data-tab="email">Enter Email</button>
+    </div>
+    <div class="auth-card__body">
+      <div class="auth-card__panel is-active" data-panel="signin">
+        <a class="btn btn--google" href="${BACKEND_URL}/auth/google/login">
+          <img src="https://www.google.com/favicon.ico" alt="" width="18" height="18" />
+          <span>Google</span>
+        </a>
+        <p class="auth-card__hint">Start Your Journey Now!</p>
+        <div class="auth-card__divider">or</div>
+        <button type="button" class="btn btn--outline-gold" disabled title="В этом демо доступна только авторизация через Google">
+          Create account
+        </button>
+      </div>
+      <div class="auth-card__panel" data-panel="email">
+        <input
+          class="auth-card__input"
+          type="email"
+          placeholder="Enter Email"
+          disabled
+          title="В этом демо доступна только авторизация через Google"
+        />
+        <button type="button" class="btn btn--google" style="width:100%" disabled title="В этом демо доступна только авторизация через Google">
+          Sign in with email
+        </button>
+        <p class="auth-card__hint">Start Your Journey Now!</p>
+      </div>
+    </div>
+  `;
 }
 
-function renderUserState(container: HTMLElement, user: GoogleUser): void {
-  container.innerHTML = '';
+function userCardMarkup(user: GoogleUser): string {
+  return `
+    <div class="auth-card__header">
+      <h2 class="auth-card__title">Online Banking</h2>
+    </div>
+    <div class="auth-user">
+      <img class="auth-user__avatar" src="${user.picture}" alt="${user.name}" referrerpolicy="no-referrer" />
+      <div class="auth-user__info">
+        <span class="auth-user__name">${user.name}</span>
+        <span class="auth-user__email">${user.email}</span>
+      </div>
+      <button type="button" class="auth-user__logout" id="logoutBtn">Выйти</button>
+    </div>
+  `;
+}
 
-  const wrapper = document.createElement('div');
-  wrapper.className = 'auth-user';
+function wireTabs(container: HTMLElement): void {
+  const tabs = container.querySelectorAll<HTMLButtonElement>('.auth-card__tab');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
 
-  const avatar = document.createElement('img');
-  avatar.className = 'auth-user__avatar';
-  avatar.src = user.picture;
-  avatar.alt = user.name;
-  avatar.referrerPolicy = 'no-referrer';
-
-  const name = document.createElement('span');
-  name.className = 'auth-user__name';
-  name.textContent = user.name;
-
-  const logout = document.createElement('button');
-  logout.className = 'btn btn--ghost';
-  logout.textContent = 'Выйти';
-  logout.addEventListener('click', () => {
-    localStorage.removeItem(STORAGE_KEY);
-    renderAllAuthBlocks();
+      const panels = container.querySelectorAll<HTMLElement>('.auth-card__panel');
+      panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab.dataset.tab));
+    });
   });
-
-  wrapper.append(avatar, name, logout);
-  container.appendChild(wrapper);
 }
 
-function renderAllAuthBlocks(): void {
+function render(): void {
+  const container = document.getElementById('authCard');
+  if (!container) return;
+
   const stored = localStorage.getItem(STORAGE_KEY);
   const user: GoogleUser | null = stored ? JSON.parse(stored) : null;
 
-  document.querySelectorAll<HTMLElement>('#authBlock, #heroAuth').forEach((el) => {
-    if (user) {
-      renderUserState(el, user);
-    } else {
-      renderGuestState(el);
-    }
-  });
+  if (user) {
+    container.innerHTML = userCardMarkup(user);
+    document.getElementById('logoutBtn')?.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    });
+  } else {
+    container.innerHTML = guestCardMarkup();
+    wireTabs(container);
+  }
 }
 
 /**
@@ -69,20 +105,20 @@ function consumeAuthRedirectParam(): void {
   if (!authParam) return;
 
   try {
-    const json = atob(decodeURIComponent(authParam));
+    const json = atob(authParam);
     const user: GoogleUser = JSON.parse(json);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   } catch (err) {
     console.error('Не удалось разобрать данные авторизации:', err);
   } finally {
     params.delete('auth');
-    const newUrl =
-      window.location.pathname + (params.toString() ? `?${params.toString()}` : '') + window.location.hash;
+    const query = params.toString();
+    const newUrl = window.location.pathname + (query ? `?${query}` : '') + window.location.hash;
     window.history.replaceState({}, document.title, newUrl);
   }
 }
 
 export function initAuth(): void {
   consumeAuthRedirectParam();
-  renderAllAuthBlocks();
+  render();
 }

@@ -1,31 +1,26 @@
 /* =========================================================
-   ДИЗАЙН-ТОКЕНЫ
-   Значения ниже — временные (placeholder).
-   После сверки с Figma поменяй только переменные —
-   вся вёрстка на них завязана.
+   ДИЗАЙН-ТОКЕНЫ (сняты пипеткой с макета Figma "Kairos")
    ========================================================= */
 :root {
-  --color-bg: #0b0c10;
-  --color-surface: #14161c;
-  --color-surface-2: #1b1e26;
-  --color-text: #f5f6fa;
-  --color-text-muted: #9a9ea8;
-  --color-primary: #4f7cff;
-  --color-primary-hover: #3a63e0;
-  --color-positive: #21c07a;
-  --color-negative: #e5484d;
-  --color-border: rgba(255, 255, 255, 0.08);
+  --color-bg: #04112a;
+  --color-bg-soft: #071a3a;
+  --color-purple: #27005b;
+  --color-purple-deep: #1a003e;
+  --color-gold: #bdab6e;
+  --color-gold-light: #ded5b6;
+  --color-white: #ffffff;
+  --color-text-muted: #a9b2c6;
+  --color-ring: rgba(140, 170, 220, 0.28);
+  --color-positive: #35c98a;
+  --color-negative: #ea5a5f;
 
-  --font-main: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Aldrich', system-ui, sans-serif;
+  --font-body: 'Comfortaa', system-ui, sans-serif;
 
   --container-width: 1200px;
-  --container-padding: 20px;
+  --container-padding: 24px;
 
-  --header-height: 76px;
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-full: 999px;
+  --header-height: 100px;
 
   --transition-fast: 0.15s ease;
   --transition-base: 0.25s ease;
@@ -46,11 +41,12 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-main);
+  font-family: var(--font-body);
   background: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.5;
+  color: var(--color-white);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, p, ul {
@@ -88,52 +84,133 @@ button {
 }
 
 /* =========================================================
-   BUTTONS
+   LOGO
+   ========================================================= */
+.logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.logo--footer {
+  font-size: 20px;
+}
+
+/* =========================================================
+   BUTTONS (общие геометрические кнопки со скошенным углом)
    ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: var(--radius-full);
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
-  transition: background var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-.btn--primary {
-  background: var(--color-primary);
-  color: #fff;
+.btn__icon-slice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 100%;
+  margin-left: 18px;
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
 }
 
-.btn--primary:hover {
-  background: var(--color-primary-hover);
+/* --- Learn More: белая часть + скошенная фиолетовая со стрелкой --- */
+.btn--learn-more {
+  padding: 16px 0 16px 26px;
+  background: var(--color-white);
+  color: var(--color-purple);
 }
 
+.btn--learn-more .btn__icon-slice {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
+.btn--learn-more:hover {
+  opacity: 0.92;
+}
+
+/* --- Play Video: прозрачная с белой обводкой --- */
+.btn--play-video {
+  padding: 16px 0 16px 26px;
+  background: transparent;
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn--play-video .btn__icon-slice--outline {
+  background: var(--color-white);
+  color: var(--color-purple-deep);
+  margin-left: 18px;
+  margin-right: -1px;
+}
+
+.btn--play-video:hover {
+  border-color: var(--color-white);
+}
+
+/* --- Google auth button --- */
 .btn--google {
-  background: #fff;
-  color: #1f1f1f;
-  padding: 10px 20px;
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: var(--color-gold);
+  color: #241f0f;
 }
 
 .btn--google:hover {
-  background: #f1f1f1;
+  background: #cabb85;
 }
 
-.btn--ghost {
+.btn--google img {
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Outlined gold button (Create account) --- */
+.btn--outline-gold {
+  width: 100%;
+  justify-content: center;
+  padding: 13px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--color-gold-light);
+  color: var(--color-gold-light);
   background: transparent;
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
 }
 
-.btn--ghost:hover {
-  border-color: var(--color-text-muted);
+.btn--outline-gold:hover {
+  background: rgba(222, 213, 182, 0.08);
+}
+
+/* --- Add a Cryptocurrency (white pill) --- */
+.btn--add-crypto {
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  max-width: 260px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-purple);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.btn--add-crypto:hover {
+  background: #efeaf7;
 }
 
 /* =========================================================
@@ -147,71 +224,110 @@ button {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  background: rgba(11, 12, 16, 0.72);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(180deg, rgba(2, 9, 23, 0.55) 0%, rgba(2, 9, 23, 0) 100%);
 }
 
 .header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
-}
-
-.logo__text {
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: 0.02em;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 40px;
 }
 
 .nav__list {
   display: flex;
-  gap: 28px;
+  align-items: center;
+  gap: 0;
+  font-family: var(--font-display);
+}
+
+.nav__list li:not(:last-child) .nav__link {
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .nav__link {
-  font-size: 15px;
-  color: var(--color-text-muted);
+  display: inline-block;
+  padding: 0 20px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--color-white);
   transition: color var(--transition-fast);
 }
 
 .nav__link:hover {
-  color: var(--color-text);
+  color: var(--color-gold-light);
 }
 
 .burger {
   display: none;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 32px;
-  height: 32px;
-  z-index: 101;
+  flex-direction: column;
+  gap: 4px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-purple);
+  z-index: 201;
 }
 
 .burger span {
   display: block;
   height: 2px;
-  width: 100%;
-  background: var(--color-text);
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  width: 16px;
+  background: var(--color-white);
 }
 
-.burger[aria-expanded='true'] span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+.burger--close {
+  position: relative;
 }
-.burger[aria-expanded='true'] span:nth-child(2) {
-  opacity: 0;
+
+.burger--close span:first-child {
+  transform: rotate(45deg);
+  position: absolute;
 }
-.burger[aria-expanded='true'] span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+
+.burger--close span:last-child {
+  transform: rotate(-45deg);
+  position: absolute;
+}
+
+/* =========================================================
+   MOBILE MENU OVERLAY
+   ========================================================= */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #030b1c;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--transition-base);
+}
+
+.mobile-menu.is-open {
+  transform: translateX(0);
+}
+
+.mobile-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 40px var(--container-padding);
+  font-family: var(--font-display);
+}
+
+.mobile-menu__link {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
 }
 
 /* =========================================================
@@ -223,6 +339,7 @@ button {
   display: flex;
   align-items: center;
   overflow: hidden;
+  padding-top: var(--header-height);
 }
 
 .hero__video {
@@ -237,76 +354,453 @@ button {
 .hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 12, 16, 0.55) 0%, rgba(11, 12, 16, 0.85) 100%);
+  background: linear-gradient(120deg, rgba(2, 8, 20, 0.55) 20%, rgba(2, 8, 20, 0.15) 55%, rgba(2, 8, 20, 0.6) 100%);
   z-index: 1;
 }
 
-.hero__content {
+.hero__inner {
   position: relative;
   z-index: 2;
-  padding-top: var(--header-height);
-  max-width: 720px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+  padding-block: 48px 80px;
+}
+
+.hero__text {
+  max-width: 620px;
+  flex: 1 1 480px;
 }
 
 .hero__title {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 20px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.18;
+  margin-bottom: 24px;
 }
 
 .hero__subtitle {
-  font-size: clamp(16px, 2vw, 20px);
-  color: var(--color-text-muted);
-  margin-bottom: 32px;
-  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 480px;
+  margin-bottom: 36px;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* =========================================================
+   AUTH CARD (Online Banking)
+   ========================================================= */
+.auth-card {
+  flex: 0 0 380px;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.auth-card__header {
+  background: var(--color-purple);
+  padding: 22px 28px;
+}
+
+.auth-card__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.auth-card__tabs {
+  display: flex;
+}
+
+.auth-card__tab {
+  flex: 1;
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: #efeef2;
+  color: rgba(39, 0, 91, 0.55);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.auth-card__tab.is-active {
+  background: var(--color-white);
+  color: var(--color-purple);
+}
+
+.auth-card__body {
+  background: var(--color-white);
+  padding: 28px 28px 32px;
+  color: var(--color-purple-deep);
+}
+
+.auth-card__panel {
+  display: none;
+  flex-direction: column;
   align-items: center;
   gap: 16px;
+  text-align: center;
+}
+
+.auth-card__panel.is-active {
+  display: flex;
+}
+
+.auth-card__hint {
+  font-size: 14px;
+  color: #4a4458;
+}
+
+.auth-card__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 12px;
+  color: #9a95a8;
+}
+
+.auth-card__divider::before,
+.auth-card__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2dfe8;
+}
+
+.auth-card__input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd9e5;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-purple-deep);
+}
+
+.auth-card__input::placeholder {
+  color: #a29cb0;
+}
+
+/* --- Signed-in state --- */
+.auth-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 28px;
+  background: var(--color-white);
+}
+
+.auth-user__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.auth-user__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-user__name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-purple-deep);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-user__email {
+  display: block;
+  font-size: 12px;
+  color: #8a8496;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-user__logout {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-purple);
+  text-decoration: underline;
+  flex-shrink: 0;
 }
 
 /* =========================================================
-   SECTIONS (общие)
+   MODALS (Learn More / Play Video)
    ========================================================= */
-section {
-  padding: 96px 0;
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
 
-.section__title {
-  font-size: clamp(26px, 4vw, 38px);
-  font-weight: 800;
-  margin-bottom: 12px;
+.modal.is-open {
+  display: flex;
 }
 
-.section__subtitle {
-  color: var(--color-text-muted);
-  font-size: 16px;
-  margin-bottom: 40px;
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 16, 0.75);
+  backdrop-filter: blur(2px);
+}
+
+.modal__dialog {
+  position: relative;
+  z-index: 1;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.modal__dialog--text {
+  background: var(--color-white);
+  color: var(--color-purple-deep);
+  border-radius: 12px;
+  max-width: 720px;
+  width: 100%;
+  padding: 44px 48px;
+}
+
+.modal__dialog--video {
+  width: 100%;
+  max-width: 960px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.modal__video {
+  width: 100%;
+  max-height: 80vh;
+  display: block;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--color-purple);
+  margin-bottom: 24px;
+  line-height: 1.3;
+}
+
+.modal__body p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  color: #362f45;
+}
+
+.modal__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-purple);
+  color: var(--color-white);
+  z-index: 2;
+}
+
+.modal__close--video {
+  top: -46px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* =========================================================
-   CRYPTO
+   ADD CRYPTOCURRENCY MODAL LIST
+   ========================================================= */
+.add-crypto-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.add-crypto-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-purple-deep);
+  cursor: pointer;
+}
+
+.add-crypto-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-purple);
+}
+
+/* =========================================================
+   CRYPTO / SELECTOR SECTION
    ========================================================= */
 .crypto {
-  background: var(--color-surface);
+  padding: 60px 0 120px;
+  background: var(--color-bg);
 }
 
-.crypto__status {
+.crypto-widget {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.crypto-widget__lists {
+  display: contents;
+}
+
+.crypto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.crypto-list--left {
+  grid-column: 1;
+  grid-row: 1;
+  align-items: flex-end;
+}
+
+.crypto-list--right {
+  grid-column: 3;
+  grid-row: 1;
+  align-items: flex-start;
+}
+
+.crypto-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.crypto-row__price {
+  font-variant-numeric: tabular-nums;
+  min-width: 90px;
+  text-align: right;
+}
+
+.crypto-list--right .crypto-row__price {
+  order: 3;
+  text-align: left;
+}
+
+.crypto-row__name {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.crypto-row__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.crypto-row__price.flash-up {
+  animation: flashUp 0.7s ease;
+}
+.crypto-row__price.flash-down {
+  animation: flashDown 0.7s ease;
+}
+
+@keyframes flashUp {
+  0% { color: var(--color-positive); }
+  100% { color: var(--color-white); }
+}
+@keyframes flashDown {
+  0% { color: var(--color-negative); }
+  100% { color: var(--color-white); }
+}
+
+/* --- Circle --- */
+.crypto-widget__circle {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  width: clamp(320px, 34vw, 560px);
+  height: clamp(320px, 34vw, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--color-ring);
+}
+
+.ring--dashed {
+  stroke-dasharray: 2 6;
+}
+
+.ring--solid {
+  stroke-width: 1;
+}
+
+.circle-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+  padding: 0 32px;
+}
+
+.circle-content__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: 0.02em;
+}
+
+.crypto-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--color-text-muted);
-  margin-bottom: 24px;
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--color-text-muted);
   transition: background var(--transition-base);
@@ -314,80 +808,12 @@ section {
 
 .status-dot.is-live {
   background: var(--color-positive);
-  box-shadow: 0 0 0 4px rgba(33, 192, 122, 0.15);
+  box-shadow: 0 0 0 4px rgba(53, 201, 138, 0.15);
 }
 
 .status-dot.is-error {
   background: var(--color-negative);
-  box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.15);
-}
-
-.crypto__table {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--color-surface-2);
-}
-
-.crypto__row {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  align-items: center;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--color-border);
-  font-size: 15px;
-}
-
-.crypto__row:last-child {
-  border-bottom: none;
-}
-
-.crypto__row--head {
-  color: var(--color-text-muted);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.crypto__row--head span:nth-child(2),
-.crypto__row--head span:nth-child(3),
-.crypto__row .crypto__price,
-.crypto__row .crypto__change {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.crypto__pair {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-}
-
-.crypto__change--up {
-  color: var(--color-positive);
-}
-
-.crypto__change--down {
-  color: var(--color-negative);
-}
-
-.crypto__price.flash-up {
-  animation: flashUp 0.6s ease;
-}
-
-.crypto__price.flash-down {
-  animation: flashDown 0.6s ease;
-}
-
-@keyframes flashUp {
-  0% { color: var(--color-positive); }
-  100% { color: var(--color-text); }
-}
-
-@keyframes flashDown {
-  0% { color: var(--color-negative); }
-  100% { color: var(--color-text); }
+  box-shadow: 0 0 0 4px rgba(234, 90, 95, 0.15);
 }
 
 /* =========================================================
@@ -395,90 +821,139 @@ section {
    ========================================================= */
 .footer {
   padding: 32px 0;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .footer__inner {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-/* =========================================================
-   AUTH WIDGET
-   ========================================================= */
-.auth-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.auth-user__avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.auth-user__name {
-  font-size: 14px;
 }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 900px) {
+  :root {
+    --header-height: 84px;
+  }
+
+  .nav {
+    display: none;
+  }
+
   .burger {
     display: flex;
   }
 
-  .nav {
-    position: fixed;
-    top: var(--header-height);
-    right: 0;
-    height: calc(100vh - var(--header-height));
-    width: min(320px, 80vw);
-    background: var(--color-surface);
+  .hero__inner {
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: 32px 24px;
-    gap: 32px;
-    transform: translateX(100%);
-    transition: transform var(--transition-base);
-    border-left: 1px solid var(--color-border);
+    align-items: stretch;
+    padding-block: 32px 60px;
   }
 
-  .nav.is-open {
-    transform: translateX(0);
+  .hero__text {
+    max-width: none;
   }
 
-  .nav__list {
+  .auth-card {
+    max-width: 420px;
+  }
+
+  .crypto-widget {
+    display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: center;
+    gap: 40px;
   }
 
-  .crypto__row {
-    grid-template-columns: 1.4fr 1fr 1fr;
-    padding: 14px 16px;
-    font-size: 13px;
+  .crypto-widget__circle {
+    order: -1;
+  }
+
+  .crypto-widget__lists {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .crypto-list {
+    flex: 1;
+    max-width: 260px;
+    gap: 22px;
+  }
+
+  .crypto-list--left,
+  .crypto-list--right {
+    align-items: stretch;
+  }
+
+  .crypto-row {
+    justify-content: space-between;
+  }
+
+  .crypto-list--right .crypto-row__price {
+    order: 0;
+    text-align: right;
   }
 }
 
 @media (max-width: 560px) {
   :root {
-    --container-padding: 16px;
+    --container-padding: 20px;
   }
 
-  section {
-    padding: 64px 0;
+  .hero__title {
+    font-size: 32px;
   }
 
   .hero__actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .btn--learn-more,
+  .btn--play-video {
+    justify-content: space-between;
+  }
+
+  .modal__dialog--text {
+    padding: 32px 24px;
+  }
+
+  .crypto-widget__lists {
+    gap: 8px;
+  }
+
+  .crypto-list {
+    max-width: 155px;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .crypto-row {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .crypto-row__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .crypto-row__price {
+    min-width: 0;
+  }
+
+  .crypto-row__icon {
+    width: 20px;
+    height: 20px;
   }
 }

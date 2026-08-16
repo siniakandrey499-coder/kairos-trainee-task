@@ -1,26 +1,27 @@
 export function initNav(): void {
   const burger = document.getElementById('burgerBtn');
-  const nav = document.getElementById('nav');
+  const closeBtn = document.getElementById('mobileMenuClose');
+  const menu = document.getElementById('mobileMenu');
+  if (!burger || !menu) return;
 
-  if (!burger || !nav) return;
-
-  const closeMenu = () => {
-    nav.classList.remove('is-open');
-    burger.setAttribute('aria-expanded', 'false');
+  const open = () => {
+    menu.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
   };
 
-  burger.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', String(isOpen));
-  });
+  const close = () => {
+    menu.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
 
-  // Закрывать меню при клике по ссылке (мобильная навигация)
-  nav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
+  burger.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
 
-  // Закрывать по Escape
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Escape') close();
   });
 }
